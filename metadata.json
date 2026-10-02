@@ -1,0 +1,8 @@
+{
+  "name": "MusicHub",
+  "description": "Music player and offline downloader with playlist management and audio equalizer",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
