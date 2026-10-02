@@ -9,6 +9,8 @@ import com.example.musichub.data.model.EqualizerBand
 import com.example.musichub.data.model.EqualizerState
 import com.example.musichub.data.model.Playlist
 import com.example.musichub.data.model.Song
+import com.example.musichub.data.repository.EcosystemRepository
+import com.example.musichub.data.repository.LicenseRepository
 import com.example.musichub.data.repository.MusicRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,7 +24,8 @@ enum class NavigationTab {
     DISCOVER,
     LIBRARY,
     PLAYLISTS,
-    EQUALIZER
+    EQUALIZER,
+    SAAS_VAULT
 }
 
 enum class LibraryFilter {
@@ -35,6 +38,15 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
 
     val repository = MusicRepository(application)
     val playerManager = AudioPlayerManager(application)
+    val licenseRepository = LicenseRepository()
+    val ecosystemRepository = EcosystemRepository()
+
+    private val _showEcosystemHub = MutableStateFlow(false)
+    val showEcosystemHub: StateFlow<Boolean> = _showEcosystemHub.asStateFlow()
+
+    fun toggleEcosystemHub(show: Boolean) {
+        _showEcosystemHub.value = show
+    }
 
     private val _currentTab = MutableStateFlow(NavigationTab.DISCOVER)
     val currentTab: StateFlow<NavigationTab> = _currentTab.asStateFlow()
